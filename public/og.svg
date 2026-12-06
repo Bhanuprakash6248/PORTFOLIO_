@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0F1430"/>
+  <circle cx="980" cy="160" r="18" fill="#F2B544"/>
+  <circle cx="860" cy="90" r="8" fill="#5ED6C4"/>
+  <circle cx="1100" cy="90" r="8" fill="#5ED6C4"/>
+  <circle cx="860" cy="250" r="8" fill="#5ED6C4"/>
+  <circle cx="1100" cy="250" r="8" fill="#5ED6C4"/>
+  <path d="M980 160 L860 90 M980 160 L1100 90 M980 160 L860 250 M980 160 L1100 250" stroke="#ECEEF8" stroke-width="2" opacity="0.7"/>
+  <text x="80" y="250" fill="#ECEEF8" font-family="Georgia, serif" font-size="72">Bhanu Prakash Mandla</text>
+  <text x="80" y="330" fill="#5ED6C4" font-family="Arial, sans-serif" font-size="32">AI Engineer · Agentic &amp; Conversational AI</text>
+  <text x="80" y="400" fill="#F2B544" font-family="Arial, sans-serif" font-size="28">I build AI agents that do the legwork for support teams.</text>
+</svg>
