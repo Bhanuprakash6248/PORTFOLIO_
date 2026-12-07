@@ -7,6 +7,7 @@ import { usePrefersReducedMotion } from '@/lib/use-reduced-motion';
 
 export function Story() {
   const reduced = usePrefersReducedMotion();
+  const [touch, setTouch] = useState(false);
   const root = useRef<HTMLElement>(null);
   const rail = useRef<HTMLDivElement>(null);
   const chapters = profile.story.chapters;
@@ -14,7 +15,17 @@ export function Story() {
   const chapter = chapters[active] ?? chapters[0];
 
   useEffect(() => {
-    if (reduced) return;
+    const media = window.matchMedia('(pointer: coarse)');
+    const update = () => setTouch(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+
+  const simple = reduced || touch;
+
+  useEffect(() => {
+    if (simple) return;
     let alive = true;
     let revert: (() => void) | null = null;
 
@@ -45,9 +56,9 @@ export function Story() {
       alive = false;
       revert?.();
     };
-  }, [reduced, chapters.length]);
+  }, [simple, chapters.length]);
 
-  if (reduced) {
+  if (simple) {
     return (
       <section id="story" className="scroll-mt-24 border-t border-line">
         <div className="mx-auto max-w-page px-5 py-20 sm:px-8">

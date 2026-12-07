@@ -31,6 +31,13 @@ export function IntroLoader() {
   }, []);
 
   useEffect(() => {
+    if (!show) {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    }
+  }, [show]);
+
+  useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setShow(false);
       return;

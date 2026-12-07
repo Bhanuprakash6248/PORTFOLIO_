@@ -8,7 +8,8 @@ export function SmoothScroll() {
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
-    if (reduced) return;
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    if (reduced || touch) return;
 
     let alive = true;
     let destroy: (() => void) | null = null;
